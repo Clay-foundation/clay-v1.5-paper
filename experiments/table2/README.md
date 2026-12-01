@@ -2,7 +2,7 @@
 
 Table 2 prints two panels. Panel A is the Taylor Geospatial SatML leaderboard: classification and segmentation, read from
 `experiments/results/satml_leaderboard_83ca5cb.json` (source, harness commit and license in the `.md` next to it), except
-Clay's segmentation cells, which are our runs in the same harness (marked †). Panel B is our own runs on benchmarks peer
+Clay's segmentation cells, which are read from the harness's own Clay results (`experiments/results/harness_clay_v1_5_37c0e3e.csv`, harness commit `37c0e3e`). Panel B is our own runs on benchmarks peer
 models report and the leaderboard does not cover (OlmoEarth v1.3 tasks, GEO-Bench, Copernicus-Bench, the AlphaEarth/TESSERA
 suite). The CSV and the scripts keep four block codes, printed as sub-headings: block A (classification) and B
 (segmentation) form Panel A; block C (OlmoEarth, GEO-Bench, Copernicus-Bench tasks) and D (AlphaEarth/TESSERA suite) form
@@ -39,7 +39,7 @@ python3 experiments/table2/check_cells.py               # verify every cell agai
   better of `tt_clay_v1_5_large` and `tt_clay_v1_5_large_cls`; EO model = leaderboard kind GFM, general model = kind
   Generic; the earlier Clay v1 Base is not offered as a comparator. Panel A is the linear probe on the 15 core
   datasets. Panel B uses the `seg-linear` and `seg-upernet` methods on the 19 datasets in the author's priority order;
-  Clay has no segmentation values on the leaderboard yet.
+  Clay's segmentation cells are the frozen-encoder seed means in the harness's own Clay results (see above).
 * Rank = 1 + the number of EO models with a higher best value than Clay, out of the EO models with a value in that row.
   Entries sharing one leaderboard name (readout or input variants of one model, or the same checkpoint listed twice)
   count once. This rule gives smaller counts than counting every leaderboard entry (for example 49 instead of 69 on
