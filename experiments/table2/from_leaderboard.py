@@ -175,6 +175,9 @@ def rows(board: Board, panel: str, n_b: int | None = None):
              "clay": {}, "other_eo": {}, "general": {}, "rank": None}
         for slot, method, _ in slots:
             r["clay"][slot] = board.cell(ds, method, None)
+            if r["clay"][slot] is None and (ds, method) in CLAY_SEG:  # not on the leaderboard: the harness's own run
+                mean, n = CLAY_SEG[ds, method]
+                r["clay"][slot] = {"value": mean, "se": None, "seeds": n, "harness": True}
             r["other_eo"][slot] = board.cell(ds, method, "GFM")
             r["general"][slot] = board.cell(ds, method, "Generic")
         r["pct_best"] = pct_best(r["clay"], r["other_eo"], r["general"])
@@ -211,14 +214,13 @@ def csv_rows(board: Board, n_b: int | None = None):
                     c = r[col][slot]
                     base = {"panel": panel, "task": r["dataset"], "sensor": sensor, "model": col, "slot": slot,
                             "metric": r["metric"], "head": head, "seeds": "unknown"}
+                    if c is not None and c.get("harness"):
+                        out.append({**base, "value": f"{c['value']:.2f}", "source": "third_party:satml_harness",
+                                    "result_file": CLAY_SEG_NAME, "result_key": f"{r['dataset']}|{method}|frozen",
+                                    "readout": "", "seeds": str(c["seeds"]), "notes": "frozen encoder, mean over seeds"})
+                        continue
                     if c is None:
-                        own = CLAY_SEG.get((r["dataset"], method)) if (col == "clay" and panel == "B") else None
-                        if own is not None:
-                            out.append({**base, "value": f"{own[0]:.2f}", "source": "third_party:geo_eval_harness",
-                                        "result_file": CLAY_SEG_NAME,
-                                        "result_key": f"{r['dataset']}|{method}|frozen", "readout": "",
-                                        "seeds": str(own[1]), "notes": "frozen encoder, mean over seeds"})
-                        elif col == "clay":
+                        if col == "clay":
                             out.append({**base, "value": "", "source": "pending", "result_file": "", "result_key": "",
                                         "readout": "", "notes": "pending"})
                         else:
