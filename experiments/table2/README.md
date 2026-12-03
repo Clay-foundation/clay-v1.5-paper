@@ -31,7 +31,7 @@ python3 experiments/table2/check_cells.py               # verify every cell agai
 | `source` | `third_party:satml_leaderboard` (linked into the pinned JSON), `third_party:satml_harness` (Clay's segmentation cells; `dataset\|method\|frozen` in the pinned harness results CSV), `rerun_here` (a number in `experiments/results/*.json` reproduces the value), `not_regenerated`, `third_party:<bibkey>`, `pending` (printed `?`), empty for `n/a` |
 | `result_file`, `result_key` | JSON file and key. Leaderboard cells use `model_id\|dataset_id\|method_id\|band_id` into the pinned JSON; other cells use the `/`-joined path to a leaf under `experiments/results/` (a trailing `*100` rescales a fraction) |
 | `readout`, `head`, `seeds`, `metric` | readout (`cls`, `default`, ...), head (linear probe, UPerNet, LP, FT, kNN, 10-shot, Max), seeds (`unknown` unless stated in the text), metric |
-| `notes` | `tag=` model tag, `model=` leaderboard model name, `band=`, `se=`, `rank=`, `marks=`, `labelmarks=`, `pending`, `n/a`, `from=` (old column a collapsed peer value came from) |
+| `notes` | `tag=` model tag, `model=` leaderboard model name, `band=`, `se=`, `sd=` (seed standard deviation), `rank=`, `marks=`, `labelmarks=`, `pending`, `n/a`, `from=` (old column a collapsed peer value came from) |
 
 ## Rules
 

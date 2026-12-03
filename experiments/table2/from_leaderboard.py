@@ -15,7 +15,7 @@ torchgeo/geo-eval-harness commit 83ca5cb). Rules, applied exactly:
   * Panel A: the leaderboard's core classification datasets, method `linear` (linear probe).
   * Panel B: segmentation datasets in the priority order below, method `seg-upernet`. Clay's cells are not in the
     pinned leaderboard file; they are read from the harness's own Clay results at a later commit (CLAY_SEG below):
-    frozen encoder, mean test mIoU over seeds.
+    frozen encoder, mean test mIoU over seeds, with the seed standard deviation in `sd=`.
   * Best other EO / best general: the highest value per slot among EO models other than Clay v1.5, and among general
     models; the earlier Clay v1 Base is not offered as a comparator. A cell shows the value and a short tag of the model
     that holds it.
@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import statistics
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -48,13 +49,13 @@ CLAY_SEG_NAME = "harness_clay_v1_5_37c0e3e.csv"
 
 
 def clay_seg() -> dict:
-    """{(dataset, method): (mean test mIoU in %, number of seeds)} over the frozen-encoder rows."""
+    """{(dataset, method): (mean test mIoU in %, sample SD over seeds, number of seeds)}, frozen-encoder rows."""
     runs: dict = {}
     with open(HERE.parent / "results" / CLAY_SEG_NAME, newline="") as f:
         for r in csv.DictReader(f):
             if r["adaptation"] == "frozen" and r["method"].startswith("seg-"):
                 runs.setdefault((r["dataset"], r["method"]), []).append(100 * float(r["metric_value"]))
-    return {k: (sum(v) / len(v), len(v)) for k, v in runs.items()}
+    return {k: (statistics.mean(v), statistics.stdev(v) if len(v) > 1 else None, len(v)) for k, v in runs.items()}
 
 
 CLAY_SEG = clay_seg()
@@ -176,8 +177,8 @@ def rows(board: Board, panel: str, n_b: int | None = None):
         for slot, method, _ in slots:
             r["clay"][slot] = board.cell(ds, method, None)
             if r["clay"][slot] is None and (ds, method) in CLAY_SEG:  # not on the leaderboard: the harness's own run
-                mean, n = CLAY_SEG[ds, method]
-                r["clay"][slot] = {"value": mean, "se": None, "seeds": n, "harness": True}
+                mean, sd, n = CLAY_SEG[ds, method]
+                r["clay"][slot] = {"value": mean, "se": None, "sd": sd, "seeds": n, "harness": True}
             r["other_eo"][slot] = board.cell(ds, method, "GFM")
             r["general"][slot] = board.cell(ds, method, "Generic")
         r["pct_best"] = pct_best(r["clay"], r["other_eo"], r["general"])
@@ -217,7 +218,8 @@ def csv_rows(board: Board, n_b: int | None = None):
                     if c is not None and c.get("harness"):
                         out.append({**base, "value": f"{c['value']:.2f}", "source": "third_party:satml_harness",
                                     "result_file": CLAY_SEG_NAME, "result_key": f"{r['dataset']}|{method}|frozen",
-                                    "readout": "", "seeds": str(c["seeds"]), "notes": "frozen encoder, mean over seeds"})
+                                    "readout": "", "seeds": str(c["seeds"]),
+                                    "notes": "frozen encoder, mean over seeds" + (f";sd={c['sd']:.2f}" if c["sd"] is not None else "")})
                         continue
                     if c is None:
                         if col == "clay":

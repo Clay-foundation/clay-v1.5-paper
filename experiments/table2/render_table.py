@@ -146,6 +146,8 @@ def model_cell(F, cell, model, slots, panel, bolds):
                 t = F.bold(t)
             if model == "clay" and panel == "A" and note(r, "se"):
                 t += F.pm() + f"{float(note(r, 'se')):.1f}"
+            elif model == "clay" and note(r, "sd"):  # harness segmentation cells: SD over seeds
+                t += F.pm() + f"{float(note(r, 'sd')):.1f}"
             t += F.marks(note(r, "marks"))
             parts.append(t)
             if model != "clay" and note(r, "tag"):
