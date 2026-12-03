@@ -40,10 +40,13 @@ preferred-citation:
   type: article
   title: "Clay v1.5: An Open Sensor-Agnostic Earth Observation Foundation Model"
   status: preprint
-  journal: "arXiv preprint"
+  journal: "arXiv preprint arXiv:2611.35966"
   year: 2026
-  # Add `identifiers` (type: other, value: arXiv:XXXX.XXXXX) and `url` once the arXiv id exists.
-  url: "https://github.com/Clay-foundation/clay-v1.5-paper"
+  identifiers:
+    - type: other
+      value: "arXiv:2611.35966"
+      description: "arXiv preprint"
+  url: "https://arxiv.org/abs/2611.35966"
   authors:
     - family-names: "Sánchez-Andrade Nuño"
       given-names: "Bruno"
