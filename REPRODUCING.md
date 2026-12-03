@@ -75,7 +75,7 @@ reproducible: two builds in different directories gave identical SHA-256 for bot
 * Table 2: `experiments/table2/table2_cells.csv` holds one row per cell (panel, task, model, slot, value, metric,
   source, result file and key, readout, head, seeds, notes); `experiments/table2/summarize.py` prints every aggregate
   the paper quotes (rule stated in its docstring). `experiments/table2/check_cells.py` resolves every linked result
-  file and key and compares the JSON value with the printed value at the printed precision (102 linked cells and 49
+  file and key and compares the JSON value with the printed value at the printed precision (99 linked cells and 49
   leaderboard cells, 0 failures in this revision). `make tables` runs all four scripts. See `experiments/table2/README.md`.
 
 ## 5. Experiment families
@@ -146,8 +146,8 @@ inputs; the cached inputs themselves were not regenerated.
   `clay_missing_cells.json`, E4 Part A, the Lesson 3 to 5 suites and the ELLE probe. In E7 the Clay frozen linear
   head (seeds 1 and 2), the frozen UPerNet and the U-Net were retrained; the Clay fine-tune and DOFA-L arms are the
   original runs, the only per-seed outputs that survive.
-* Table 2 as printed now (`table2_cells.csv`, 2026-11-20): 102 cells from our runs (`rerun_here`), 2 from our runs in the
-  leaderboard harness (`own_harness`), and 74 third-party cells that were not re-run (49 read from the SatML leaderboard,
+* Table 2 as printed now (`table2_cells.csv`, 2026-11-20): 99 cells from our runs (`rerun_here`), 2 from our runs in the
+  leaderboard harness (`own_harness`), and 77 third-party cells that were not re-run (49 read from the SatML leaderboard, 3 from the harness's Clay results,
   24 from the OlmoEarth v1.3 report, 1 from the AlphaEarth paper). No printed cell is marked `not_regenerated`; the five
   DOFA-L cells that were (key `_not_regenerated/…` in `remaining_all.json`) are no longer in the table.
 * Not run: Clay fine-tune seeds 1 and 2 for `m-forestnet`, `m-cashewplant` and `Sen1Floods11 (S1)`, seed 2 for

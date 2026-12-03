@@ -30,7 +30,7 @@ HEADER = ["Benchmark", "Sensor and metric", "Clay v1.5", "% Best", "Best other E
 # Panel B = blocks C, D (benchmarks used by peers). A block title that opens a printed panel starts with "Panel".
 PANEL_TITLE = {
     "A": "Panel A: SatML leaderboard. Classification, linear probe, 15 core datasets",
-    "B": "Segmentation, UPerNet head (Clay: our runs in the leaderboard's harness)",
+    "B": "Segmentation, UPerNet head",
     "C": "Panel B: Benchmarks used by peers (our runs). OlmoEarth v1.3, GEO-Bench and Copernicus-Bench tasks, linear probe or fine-tune",
     "D": "AlphaEarth / TESSERA suite, 15 tasks, 10-shot / Max",
 }

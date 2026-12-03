@@ -12,7 +12,8 @@ The leaf must equal the printed value at the printed precision (2 decimals in Pa
 Leaderboard cells (`third_party:satml_leaderboard`, Panels A and B) are checked against the pinned leaderboard JSON:
 `result_key` is `model_id|dataset_id|method_id|band_id`; the value (and the standard error in `notes`) must equal the
 cell in `experiments/results/satml_leaderboard_83ca5cb.json`, and the Panel A and B rows must equal what
-`from_leaderboard.py` regenerates from that file. Pending cells (`?`, source `pending`) are counted and reported, never
+`from_leaderboard.py` regenerates from that file. That regeneration also covers Clay's segmentation cells
+(`third_party:satml_harness`), recomputed from the pinned harness results CSV. Pending cells (`?`, source `pending`) are counted and reported, never
 failed. The table body in DRAFT.md and latex/sections/02_model.tex must equal the rendering of the CSV
 (`render_table.py`). Exit status 1 on any failure.
 """
