@@ -1,8 +1,8 @@
 {
   "pdf": "Clay-v1.5-arxiv.pdf",
-  "pdf_sha256": "08fa7278a1d91853822e7dc273af17c27e02d0ff974f0e87d579746e79eb5f95",
+  "pdf_sha256": "6eb77d71cc7feba7a993d92478fa054385e7e0219e445396b69099e6c8fc72fc",
   "arxiv_tar": "Clay-v1.5-arxiv-source.tar.gz",
-  "arxiv_tar_sha256": "d069d6fda5e6a40ce8931826f9fa0e1e48b2bff53ca4ac19fb64364dd88edd2e",
+  "arxiv_tar_sha256": "0ad1d34b64ccfb7a7b211b7f30c27e7a1d54809079441bbc4a1497db25d0bf24",
   "arxiv_tar_members": [
     "figures/fig1_architecture_lineage.pdf",
     "main.bbl",
@@ -14,7 +14,7 @@
     "sections/04_discussion.tex",
     "sections/05_conclusion.tex"
   ],
-  "source_date_epoch": 1796294399,
+  "source_date_epoch": 1796304130,
   "tectonic_version": "Tectonic 0.17.0",
   "figures_regenerated": false,
   "unresolved_placeholders": 0,
