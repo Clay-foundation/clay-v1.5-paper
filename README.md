@@ -1,6 +1,6 @@
 # Clay v1.5: An Open Sensor-Agnostic Earth Observation Foundation Model
 
-[![arXiv](https://img.shields.io/badge/arXiv-preprint-b31b1b.svg)](Clay-v1.5-arxiv.pdf)
+[![arXiv](https://img.shields.io/badge/arXiv-2611.35966-b31b1b.svg)](https://arxiv.org/abs/2611.35966)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Clay-foundation/clay-v1.5-paper/blob/main/notebooks/reproduce_checks.ipynb)
 [![checks](https://github.com/Clay-foundation/clay-v1.5-paper/actions/workflows/checks.yml/badge.svg)](https://github.com/Clay-foundation/clay-v1.5-paper/actions/workflows/checks.yml)
 [![Weights on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20weights-made--with--clay%2FClay-yellow)](https://huggingface.co/made-with-clay/Clay)
@@ -10,7 +10,7 @@
 
 This repository holds the technical report for Clay v1.5, the evaluation code behind it, and the result files every number in the report comes from.
 
-- **Read the report:** [`Clay-v1.5-arxiv.pdf`](Clay-v1.5-arxiv.pdf), or [`DRAFT.md`](DRAFT.md) to read it on GitHub.
+- **Read the report:** [arXiv:2611.35966](https://arxiv.org/abs/2611.35966), [`Clay-v1.5-arxiv.pdf`](Clay-v1.5-arxiv.pdf), or [`DRAFT.md`](DRAFT.md) to read it on GitHub.
 - **Check a number:** [`docs/FACT_SOURCES.md`](docs/FACT_SOURCES.md) maps each claim to a public source or to a file in [`experiments/results/`](experiments/results/).
 - **Reproduce it:** [`REPRODUCING.md`](REPRODUCING.md), or run the CPU checks in Colab with [`notebooks/reproduce_checks.ipynb`](notebooks/reproduce_checks.ipynb).
 - **Tell us what is wrong:** [open an issue](../../issues/new/choose). See [`CONTRIBUTING.md`](CONTRIBUTING.md).
@@ -82,8 +82,11 @@ Code in this repository is licensed under Apache-2.0 ([`LICENSE`](LICENSE)). The
   title   = {Clay v1.5: An Open Sensor-Agnostic Earth Observation Foundation Model},
   author  = {Bruno S{\'a}nchez-Andrade Nu{\~n}o and Soumya Ranjan Mohanty and Daniel Wiesmann and Mason Grimshaw and Dan Hammer and Samuel Barrett and Konstantin Klemmer and Avery Cohn and Laura Chen},
   year    = {2026},
-  journal = {arXiv preprint},
-  url     = {https://github.com/Clay-foundation/clay-v1.5-paper}
+  journal = {arXiv preprint arXiv:2611.35966},
+  eprint  = {2611.35966},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url     = {https://arxiv.org/abs/2611.35966}
 }
 ```
 

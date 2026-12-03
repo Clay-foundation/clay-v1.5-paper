@@ -10,7 +10,7 @@
     "B": {
       "rows": 3,
       "rows_with_clay_value": 3,
-      "median_pct_best": 96.04863221884499,
+      "median_pct_best": 96.82674772036474,
       "pending_cells": 0
     },
     "C": {
@@ -29,7 +29,7 @@
   "all_panels": {
     "rows": 43,
     "rows_with_clay_value": 43,
-    "median_pct_best": 93.71727748691097
+    "median_pct_best": 93.7872340425532
   },
   "families": {
     "other_eo": [
@@ -150,19 +150,19 @@
     {
       "panel": "B",
       "task": "sen1floods11-s2",
-      "pct_best": 97.730847000674,
+      "pct_best": 100.0,
       "n_pending": 0
     },
     {
       "panel": "B",
       "task": "sen1floods11-s1",
-      "pct_best": 96.04863221884499,
+      "pct_best": 96.82674772036474,
       "n_pending": 0
     },
     {
       "panel": "B",
       "task": "burn_scars",
-      "pct_best": 91.59574468085107,
+      "pct_best": 93.7872340425532,
       "n_pending": 0
     },
     {

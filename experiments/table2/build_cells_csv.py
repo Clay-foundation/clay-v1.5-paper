@@ -8,7 +8,8 @@ cell list of the previous Table 2 (our own runs; Panels C and D here). One outpu
 columns panel, task, sensor, model, slot, value, metric, source, result_file, result_key, readout, head, seeds, notes.
 
   model   `clay`, `other_eo` (best other EO model) or `general` (best general model).
-  source  `third_party:satml_leaderboard` (result_file/result_key point into the pinned JSON), `rerun_here`,
+  source  `third_party:satml_leaderboard` (result_file/result_key point into the pinned JSON),
+          `third_party:satml_harness` (Clay's segmentation cells, from the pinned harness results CSV), `rerun_here`,
           `not_regenerated`, `third_party:<bibkey>`, `pending` (printed `?`, being computed) or empty (`n/a`).
   notes   `tag=` short model tag of a peer cell, `model=` leaderboard model name, `marks=` footnote marks that belong to
           the cell, `labelmarks=` marks printed after the row label, `rank=`, `se=`, `pending`, `n/a`, `from=` the old

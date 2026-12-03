@@ -13,7 +13,9 @@ torchgeo/geo-eval-harness commit 83ca5cb). Rules, applied exactly:
   * "EO model" = leaderboard kind GFM, "general model" = kind Generic. Baselines (hand-crafted features, image
     statistics, random features) are not compared.
   * Panel A: the leaderboard's core classification datasets, method `linear` (linear probe).
-  * Panel B: segmentation datasets in the priority order below, method `seg-upernet`. Clay has no segmentation cells on the leaderboard yet, so its cells are pending (`?`).
+  * Panel B: segmentation datasets in the priority order below, method `seg-upernet`. Clay's cells are not in the
+    pinned leaderboard file; they are read from the harness's own Clay results at a later commit (CLAY_SEG below):
+    frozen encoder, mean test mIoU over seeds, with the seed standard deviation in `sd=`.
   * Best other EO / best general: the highest value per slot among EO models other than Clay v1.5, and among general
     models; the earlier Clay v1 Base is not offered as a comparator. A cell shows the value and a short tag of the model
     that holds it.
@@ -27,6 +29,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import statistics
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -40,9 +43,22 @@ PANEL_B_ORDER = ["sen1floods11-s2", "sen1floods11-s1", "burn_scars", "pastis", "
                  "spacenet2", "spacenet7", "hotosm_buildings", "open_cities", "levir-cd-post", "kuro_siwo", "caffe",
                  "openearthmap-sar", "bright-post-sar", "bright-post-sar-rgb", "dynamic_earthnet"]
 PANEL_B_SLOTS = [("single", "seg-upernet", "UPerNet")]
-# Clay v1.5 segmentation run by the authors through the harness (not on the leaderboard yet).
-_CH = Path(__file__).resolve().parents[1] / "results" / "harness_clay_segmentation.json"
-CLAY_HARNESS = json.loads(_CH.read_text())["cells"] if _CH.exists() else {}
+# Clay v1.5 segmentation cells: torchgeo/geo-eval-harness `results/models/tt_clay_v1_5_large.csv`, copied unchanged at
+# merge commit 37c0e3edab37dd27b139c6e05fc15c6dbc2ff0ce (PR 996, 2026-12-01).
+CLAY_SEG_NAME = "harness_clay_v1_5_37c0e3e.csv"
+
+
+def clay_seg() -> dict:
+    """{(dataset, method): (mean test mIoU in %, sample SD over seeds, number of seeds)}, frozen-encoder rows."""
+    runs: dict = {}
+    with open(HERE.parent / "results" / CLAY_SEG_NAME, newline="") as f:
+        for r in csv.DictReader(f):
+            if r["adaptation"] == "frozen" and r["method"].startswith("seg-"):
+                runs.setdefault((r["dataset"], r["method"]), []).append(100 * float(r["metric_value"]))
+    return {k: (statistics.mean(v), statistics.stdev(v) if len(v) > 1 else None, len(v)) for k, v in runs.items()}
+
+
+CLAY_SEG = clay_seg()
 PANEL_A_SLOTS = [("single", "linear", "linear probe")]
 METRIC_LABEL = {"accuracy": "Acc", "micro_mAP": "micro-mAP", "mIoU": "mIoU"}
 
@@ -160,6 +176,9 @@ def rows(board: Board, panel: str, n_b: int | None = None):
              "clay": {}, "other_eo": {}, "general": {}, "rank": None}
         for slot, method, _ in slots:
             r["clay"][slot] = board.cell(ds, method, None)
+            if r["clay"][slot] is None and (ds, method) in CLAY_SEG:  # not on the leaderboard: the harness's own run
+                mean, sd, n = CLAY_SEG[ds, method]
+                r["clay"][slot] = {"value": mean, "se": None, "sd": sd, "seeds": n, "harness": True}
             r["other_eo"][slot] = board.cell(ds, method, "GFM")
             r["general"][slot] = board.cell(ds, method, "Generic")
         r["pct_best"] = pct_best(r["clay"], r["other_eo"], r["general"])
@@ -196,14 +215,14 @@ def csv_rows(board: Board, n_b: int | None = None):
                     c = r[col][slot]
                     base = {"panel": panel, "task": r["dataset"], "sensor": sensor, "model": col, "slot": slot,
                             "metric": r["metric"], "head": head, "seeds": "unknown"}
+                    if c is not None and c.get("harness"):
+                        out.append({**base, "value": f"{c['value']:.2f}", "source": "third_party:satml_harness",
+                                    "result_file": CLAY_SEG_NAME, "result_key": f"{r['dataset']}|{method}|frozen",
+                                    "readout": "", "seeds": str(c["seeds"]),
+                                    "notes": "frozen encoder, mean over seeds" + (f";sd={c['sd']:.2f}" if c["sd"] is not None else "")})
+                        continue
                     if c is None:
-                        own = CLAY_HARNESS.get(r["dataset"], {}).get(method) if (col == "clay" and panel == "B") else None
-                        if own is not None:
-                            out.append({**base, "value": f"{own['value']:.1f}", "source": "rerun_here",
-                                        "result_file": "harness_clay_segmentation.json",
-                                        "result_key": f"cells/{r['dataset']}/{method}/value", "readout": "",
-                                        "seeds": str(own["n_seeds"]), "notes": "harness run, frozen encoder;marks=†"})
-                        elif col == "clay":
+                        if col == "clay":
                             out.append({**base, "value": "", "source": "pending", "result_file": "", "result_key": "",
                                         "readout": "", "notes": "pending"})
                         else:
