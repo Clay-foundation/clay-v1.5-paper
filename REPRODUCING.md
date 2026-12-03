@@ -146,7 +146,7 @@ inputs; the cached inputs themselves were not regenerated.
   `clay_missing_cells.json`, E4 Part A, the Lesson 3 to 5 suites and the ELLE probe. In E7 the Clay frozen linear
   head (seeds 1 and 2), the frozen UPerNet and the U-Net were retrained; the Clay fine-tune and DOFA-L arms are the
   original runs, the only per-seed outputs that survive.
-* Table 2 as printed now (`table2_cells.csv`, 2026-11-20): 99 cells from our runs (`rerun_here`), 2 from our runs in the
+* Table 2 as printed now (`table2_cells.csv`, 2026-12-03): 99 cells from our runs (`rerun_here`), 2 from our runs in the
   leaderboard harness (`own_harness`), and 77 third-party cells that were not re-run (49 read from the SatML leaderboard, 3 from the harness's Clay results,
   24 from the OlmoEarth v1.3 report, 1 from the AlphaEarth paper). No printed cell is marked `not_regenerated`; the five
   DOFA-L cells that were (key `_not_regenerated/…` in `remaining_all.json`) are no longer in the table.

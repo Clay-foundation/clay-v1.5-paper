@@ -26,7 +26,7 @@ python3 experiments/table2/check_cells.py               # verify every cell agai
 |---|---|
 | `panel`, `task`, `sensor` | Panel A-D, the row label as printed, and the printed "Sensor and metric" text |
 | `model` | `clay`, `other_eo` (best other EO model) or `general` (best general model) |
-| `slot` | `single`, or `first` / `second` for a printed pair "a / b" (Panel B: linear / UPerNet; Panel C: probe / fine-tune or kNN / fine-tune; Panel D: 10-shot / Max) |
+| `slot` | `single`, or `first` / `second` for a printed pair "a / b" (Panel C: probe / fine-tune or kNN / fine-tune; Panel D: 10-shot / Max) |
 | `value` | printed value; empty for `?` and `n/a` |
 | `source` | `third_party:satml_leaderboard` (linked into the pinned JSON), `third_party:satml_harness` (Clay's segmentation cells; `dataset\|method\|frozen` in the pinned harness results CSV), `rerun_here` (a number in `experiments/results/*.json` reproduces the value), `not_regenerated`, `third_party:<bibkey>`, `pending` (printed `?`), empty for `n/a` |
 | `result_file`, `result_key` | JSON file and key. Leaderboard cells use `model_id\|dataset_id\|method_id\|band_id` into the pinned JSON; other cells use the `/`-joined path to a leaf under `experiments/results/` (a trailing `*100` rescales a fraction) |
